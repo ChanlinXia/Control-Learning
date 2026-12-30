@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.20)
+project(motor_lab LANGUAGES CXX)
+
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+set(REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../..")
+add_subdirectory("${REPO_ROOT}/algorithms" control_core)
+
+add_executable(speed_pi src/speed_pi.cpp)
+set_target_properties(speed_pi PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+target_link_libraries(speed_pi control::core)
+ament_target_dependencies(speed_pi rclcpp sensor_msgs std_msgs)
+install(TARGETS speed_pi DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch "${REPO_ROOT}/simulation/motor" DESTINATION share/${PROJECT_NAME})
+ament_package()

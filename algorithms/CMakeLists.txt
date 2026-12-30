@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+add_library(control_core INTERFACE)
+add_library(control::core ALIAS control_core)
+target_compile_features(control_core INTERFACE cxx_std_20)
+target_include_directories(control_core INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")

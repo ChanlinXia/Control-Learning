@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.20)
+project(control_learning LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+add_subdirectory(algorithms)
+
+option(BUILD_EXAMPLES "Build desktop experiments" ON)
+if(BUILD_EXAMPLES)
+  find_package(Eigen3 REQUIRED NO_MODULE)
+  add_executable(cart examples/cart.cpp)
+  target_link_libraries(cart PRIVATE control::core Eigen3::Eigen)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(core_test tests/core_test.cpp)
+  target_link_libraries(core_test PRIVATE control::core)
+  add_test(NAME core COMMAND core_test)
+endif()

@@ -1,0 +1,10 @@
+/build/
+/results/
+/ros_ws/build/
+/ros_ws/install/
+/ros_ws/log/
+/images/
+*.tar.gz
+*.bundle
+__pycache__/
+.venv/
